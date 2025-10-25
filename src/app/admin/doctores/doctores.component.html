@@ -1,0 +1,33 @@
+<h2>Gestión de Doctores</h2>
+
+<form [formGroup]="doctorForm" (ngSubmit)="guardarDoctor()">
+  <input formControlName="nombre" placeholder="Nombre del doctor" />
+  <input formControlName="especialidad" placeholder="Especialidad" />
+  <input formControlName="telefono" placeholder="Teléfono" />
+  <input formControlName="email" placeholder="Correo electrónico" />
+  <button type="submit">{{ modoEdicion ? 'Actualizar' : 'Guardar' }}</button>
+  <button type="button" (click)="cancelarEdicion()" *ngIf="modoEdicion">Cancelar</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Especialidad</th>
+      <th>Teléfono</th>
+      <th>Email</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let doc of doctores">
+      <td>{{ doc.nombre }}</td>
+      <td>{{ doc.especialidad }}</td>
+      <td>{{ doc.telefono }}</td>
+      <td>{{ doc.email }}</td>
+      <td>
+        <button (click)="editarDoctor(doc)">Editar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

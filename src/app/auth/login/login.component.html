@@ -1,0 +1,39 @@
+<div class="login-container">
+  <h2>Iniciar sesión</h2>
+
+  <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+    <div class="form-group">
+      <label for="username">Usuario</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        [(ngModel)]="username"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Contraseña</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+      />
+    </div>
+
+    <button type="submit" [disabled]="isLoading || !loginForm.valid">
+      {{ isLoading ? 'Iniciando...' : 'Ingresar' }}
+    </button>
+  </form>
+
+  <div *ngIf="errorMessages.length > 0" class="error">
+    <p *ngFor="let error of errorMessages">{{ error }}</p>
+  </div>
+
+  <div *ngIf="successMessage" class="success">
+    <p>{{ successMessage }}</p>
+  </div>
+</div>

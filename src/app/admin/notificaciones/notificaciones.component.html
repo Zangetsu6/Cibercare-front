@@ -1,0 +1,11 @@
+<div class="notificaciones-container">
+  <h2>Notificaciones del Doctor</h2>
+
+  <div *ngIf="notificaciones.length === 0" class="vacio">
+    No hay notificaciones nuevas
+  </div>
+
+  <ul>
+    <li *ngFor="let n of notificaciones">{{ n }}</li>
+  </ul>
+</div>

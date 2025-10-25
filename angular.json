@@ -13,6 +13,9 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+                        "polyfills": [
+  "src/polyfills.ts"
+],
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
@@ -79,12 +82,18 @@
                 "input": "public"
               }
             ],
+
             "styles": [
-              "src/styles.css"
-            ]
+  "node_modules/bootstrap/dist/css/bootstrap.min.css",
+  "src/styles.css"
+]
+
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "ee4d5f4c-7f4a-4041-9763-7c260b9a02db"
   }
 }

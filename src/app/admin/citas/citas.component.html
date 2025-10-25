@@ -1,0 +1,37 @@
+<h2>Gestión de Citas</h2>
+
+<form [formGroup]="citaForm" (ngSubmit)="guardarCita()">
+  <input formControlName="idPaciente" placeholder="ID Paciente" />
+  <input formControlName="idDoctor" placeholder="ID Doctor" />
+  <input formControlName="fecha" type="date" />
+  <input formControlName="hora" type="time" />
+  <input formControlName="motivo" placeholder="Motivo de la cita" />
+
+  <button type="submit">{{ modoEdicion ? 'Actualizar' : 'Guardar' }}</button>
+  <button type="button" (click)="cancelarEdicion()" *ngIf="modoEdicion">Cancelar</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID Paciente</th>
+      <th>ID Doctor</th>
+      <th>Fecha</th>
+      <th>Hora</th>
+      <th>Motivo</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of citas">
+      <td>{{ c.idPaciente }}</td>
+      <td>{{ c.idDoctor }}</td>
+      <td>{{ c.fecha | date }}</td>
+      <td>{{ c.hora }}</td>
+      <td>{{ c.motivo }}</td>
+      <td>
+        <button (click)="editarCita(c)">Editar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,33 @@
+<h2>Gestión de Pacientes</h2>
+
+<form [formGroup]="pacienteForm" (ngSubmit)="guardarPaciente()">
+  <input formControlName="nombre" placeholder="Nombre del paciente" />
+  <input formControlName="dni" placeholder="DNI" />
+  <input formControlName="telefono" placeholder="Teléfono" />
+  <input formControlName="email" placeholder="Correo electrónico" />
+  <button type="submit">{{ modoEdicion ? 'Actualizar' : 'Guardar' }}</button>
+  <button type="button" (click)="cancelarEdicion()" *ngIf="modoEdicion">Cancelar</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>DNI</th>
+      <th>Teléfono</th>
+      <th>Email</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let pac of pacientes">
+      <td>{{ pac.nombre }}</td>
+      <td>{{ pac.dni }}</td>
+      <td>{{ pac.telefono }}</td>
+      <td>{{ pac.email }}</td>
+      <td>
+        <button (click)="editarPaciente(pac)">Editar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

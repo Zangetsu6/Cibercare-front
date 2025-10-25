@@ -1,0 +1,34 @@
+<h2>Gestión de Horarios</h2>
+
+<form [formGroup]="horarioForm" (ngSubmit)="guardarHorario()">
+  <input formControlName="fecha" type="date" />
+  <input formControlName="horaInicio" type="time" />
+  <input formControlName="horaFin" type="time" />
+  <input formControlName="idDoctor" placeholder="ID del Doctor" />
+
+  <button type="submit">{{ modoEdicion ? 'Actualizar' : 'Guardar' }}</button>
+  <button type="button" (click)="cancelarEdicion()" *ngIf="modoEdicion">Cancelar</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Hora Inicio</th>
+      <th>Hora Fin</th>
+      <th>ID Doctor</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let h of horarios">
+      <td>{{ h.fecha | date }}</td>
+      <td>{{ h.horaInicio }}</td>
+      <td>{{ h.horaFin }}</td>
+      <td>{{ h.idDoctor }}</td>
+      <td>
+        <button (click)="editarHorario(h)">Editar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
